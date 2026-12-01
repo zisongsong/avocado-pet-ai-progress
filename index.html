@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:">
+<title>牛油果宠业AI化项目进度周报</title>
+<style>
+html { color-scheme:light dark; }
+body { margin:0 auto; max-width:1050px; padding:clamp(8px,3vw,26px); background:light-dark(#fff,#111711); }
+  #avo-weekly-design {
+    color-scheme: light dark;
+    --paper: light-dark(#f3f5ec, #192119);
+    --panel: light-dark(#fcfdf8, #222c23);
+    --ink: light-dark(#20291e, #edf2e8);
+    --quiet: light-dark(#4d5e50, #becbbf);
+    --line: light-dark(#cfdbcb, #465745);
+    --green: light-dark(#20563e, #bcf0cb);
+    --tint: light-dark(#e1efdb, #294332);
+    --wait: light-dark(#704909, #f6cd8d);
+    --warm: light-dark(#f9edd0, #463619);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: clamp(14px, 3.4vw, 28px);
+    color: var(--ink);
+    font: 15px/1.55 -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+  }
+  #avo-weekly-design * { box-sizing: border-box; }
+  #avo-weekly-design [hidden] { display: none !important; }
+  #avo-weekly-design :is(h2,h3,h4,p,figure,dl,dd) { margin: 0; }
+  #avo-weekly-design h2 { font-size: clamp(19px, 3.5vw, 28px); line-height: 1.28; }
+  #avo-weekly-design h3 { font-size: 18px; }
+  #avo-weekly-design header { margin-bottom: 17px; }
+  #avo-weekly-design .sub { color: var(--quiet); font-size: 13px; }
+  #avo-weekly-design header .sub { margin-top: 5px; }
+  #avo-weekly-design .bar { display: flex; gap: 7px; flex-wrap: wrap; }
+  #avo-weekly-design button { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 7px 11px; text-align: left; }
+  #avo-weekly-design button[aria-pressed="true"] { color: var(--green); background: var(--tint); border-color: var(--green); }
+  #avo-weekly-design .view { margin-top: 17px; }
+  #avo-weekly-design .split { display: grid; grid-template-columns: minmax(190px, .85fr) minmax(0, 1.6fr); gap: 14px; align-items: start; }
+  #avo-weekly-design .tracks { display: grid; gap: 8px; }
+  #avo-weekly-design .tracks button { display: grid; gap: 3px; padding: 11px; }
+  #avo-weekly-design .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 15px; }
+  #avo-weekly-design .panel + .panel, #avo-weekly-design .event-day { margin-top: 10px; }
+  #avo-weekly-design .lead { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+  #avo-weekly-design .badge { background: var(--tint); color: var(--green); border-radius: 14px; padding: 2px 8px; font-size: 12px; }
+  #avo-weekly-design .wait { background: var(--warm); color: var(--wait); }
+  #avo-weekly-design .steps { display: flex; flex-wrap: wrap; gap: 6px 9px; color: var(--quiet); font-size: 13px; margin: 8px 0 12px; }
+  #avo-weekly-design .steps b { color: var(--green); }
+  #avo-weekly-design details { margin-top: 10px; padding-top: 7px; border-top: 1px solid var(--line); }
+  #avo-weekly-design summary { min-height: 32px; font-weight: 600; }
+  #avo-weekly-design .facts { display: grid; gap: 7px; padding-bottom: 5px; }
+  #avo-weekly-design .next { margin-top: 10px; }
+  #avo-weekly-design .images { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; max-width: 340px; }
+  #avo-weekly-design img { display: block; width: 100%; height: auto; border-radius: 5px; }
+  #avo-weekly-design .event { padding: 9px 0; border-bottom: 1px solid var(--line); }
+  #avo-weekly-design .event:first-child { padding-top: 0; }
+  #avo-weekly-design .event:last-child { border-bottom: 0; padding-bottom: 0; }
+  #avo-weekly-design .figures { color: var(--green); display: flex; flex-wrap: wrap; gap: 3px 14px; margin: 6px 0; }
+  #avo-weekly-design dl { display: grid; grid-template-columns: max-content 1fr; gap: 10px 14px; margin-top: 12px; }
+  #avo-weekly-design dt { color: var(--green); font-weight: 600; }
+  @media (max-width: 600px) {
+    #avo-weekly-design .split, #avo-weekly-design dl { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  }
+  @media (pointer: coarse) {
+    #avo-weekly-design :is(button,summary) { min-height: 44px; }
+  }
+
+</style>
+</head>
+<body>
+<section id="avo-weekly-design" aria-label="牛油果宠业AI化项目进度周报">
+<header><h2>牛油果宠业AI化项目进度周报</h2><p class="sub">2026 年 11 月 30 日—12 月 6 日 · 最新记录 12 月 1 日 周二</p></header>
+<nav class="bar" aria-label="查看方式"><button type="button" data-view="0" aria-pressed="true" aria-controls="avo-view-0">本周推进</button><button type="button" data-view="1" aria-pressed="false" aria-controls="avo-view-1">按天回看</button><button type="button" data-view="2" aria-pressed="false" aria-controls="avo-view-2">周报</button></nav>
+<div id="avo-view-0" class="view split" data-view-panel="0">
+<nav class="tracks" aria-label="阶段成果"><button type="button" data-track="0" aria-pressed="true" aria-controls="avo-track-0"><strong>AI 内容流程</strong><span class="sub">已到「演练出图」</span></button><button type="button" data-track="1" aria-pressed="false" aria-controls="avo-track-1"><strong>门店试点</strong><span class="sub">已到「首访计划」</span></button><button type="button" data-track="2" aria-pressed="false" aria-controls="avo-track-2"><strong>探长账号</strong><span class="sub">已到「方向」</span></button></nav>
+<div aria-live="polite"><section class="panel" id="avo-track-0" data-track-panel="0"><div class="lead"><h3>AI 内容流程</h3><span class="badge">已到「演练出图」</span></div><div class="steps"><b>演练出图 ✓</b> <span aria-hidden="true">→</span> <span>真实资料试做</span> <span aria-hidden="true">→</span> <span>同事复用</span></div><p>已做出洗护团购的可替换输入表、两张演练图和配文，验证本机能换服务字段和照片重新出图。12 月 2 日更新了宠物抠图、价格牌和分区服务说明。</p><details open><summary>查看新版演练图</summary><div class="images"><figure><img width="1080" height="1350" src="assets/grooming-cover-1f6edb82b75f.png" alt="洗护团购演练团购封面"><figcaption class="sub">团购封面</figcaption></figure><figure><img width="1080" height="1350" src="assets/grooming-details-a81fdd9db89b.png" alt="洗护团购演练服务说明卡"><figcaption class="sub">服务说明卡</figcaption></figure></div></details><p class="next"><strong>下一个验收点</strong> 用一份现场授权的资料跑一次，记下人工改了几处、店员能不能自己改第二版。</p></section><section class="panel" id="avo-track-1" data-track-panel="1" hidden><div class="lead"><h3>门店试点</h3><span class="badge">已到「首访计划」</span></div><div class="steps"><b>首访计划 ✓</b> <span aria-hidden="true">→</span> <span>实访</span> <span aria-hidden="true">→</span> <span>演示</span> <span aria-hidden="true">→</span> <span>店员试用</span></div><p>定了首轮拜访分工，计划 12 月 2 日拜访成都的宠物店和医院。</p><p class="next"><strong>下一个验收点</strong> 留下一家店的实际问题、现场样例和对方是否愿意试用的反馈。</p></section><section class="panel" id="avo-track-2" data-track-panel="2" hidden><div class="lead"><h3>探长账号</h3><span class="badge">已到「方向」</span></div><div class="steps"><b>方向 ✓</b> <span aria-hidden="true">→</span> <span>取得现场素材</span> <span aria-hidden="true">→</span> <span>成片</span> <span aria-hidden="true">→</span> <span>发布与反馈</span></div><p>开完新方向第一次选题会。确定先拍门店实际问题和演示过程，短视频阶段先验证流量。</p><p class="next"><strong>下一个验收点</strong> 从首访材料中选出一条能拍的题，拿到探长原话和店家许可。</p></section></div>
+</div>
+<div id="avo-view-1" class="view" data-view-panel="1" hidden>
+<nav class="bar" aria-label="选择日期"><button type="button" data-day="0" aria-pressed="true" aria-controls="avo-day-0">12 月 1 日 周二</button><button type="button" data-day="1" aria-pressed="false" aria-controls="avo-day-1">11 月 30 日 周一</button></nav>
+<div aria-live="polite"><section class="panel event-day" id="avo-day-0" data-day-panel="0"><div class="event"><h4>做成的事</h4><p>完成新方向首场选题会。团队已分配约店、主问、拍摄和现场演示。首访仍是计划状态。 上午运营会 · 下午选题会</p></div><div class="event"><h4>新增语料</h4><p>两份原始 SRT 和对应逐字稿、重点记录已入项目。上午 1,033 条字幕可用于追溯 NAS、素材和工作流规则。下午 1,827 条可用于查探长对客群的判断、门店问题和首访分工。整理 20 份历史文案，供内容对照和复盘。 上午资料包 · 下午资料包</p></div><div class="event"><h4>AI 流程改动</h4><p>把「店里临时做一套团购图文」变成可重复操作。已有一份演练输入、一个本地出图脚本、两张输出和配文。测试过更换店名、服务、带照片和隐藏未给出的价格。项目入口也加了「门店现场演示」的读取路径，方便在新聊天取原料。实际门店使用待验证。 现场演示包</p></div><div class="event"><h4>共享语料与工具</h4><p>当天补了 17 条早期公开作品记录、15 份公开口播转写、9 条门店实操短帖和门店现场空表。探长内容生产工作台备了团队离线副本，可导入原话、做选题、审核并打包。团队实际使用待记录。 本地共享巡检</p></div><div class="event"><h4>NAS</h4><p>晚间复核三个共享分类的同路径文件，技能 20 份、素材 16 份、知识库 69 份，合计 105 个文件已核对内容一致。抽查包含新增的工作台离线副本、门店实操短帖和早期作品索引。 本地交换位置与口径</p></div></section><section class="panel event-day" id="avo-day-1" data-day-panel="1" hidden><div class="event"><h4>做成的事</h4><p>明确年前试做「泛宠物行业＋AI」。内部交付包括从选题到制作的 AI 流程，内容拟取材于门店遇到的问题和现场试用。当天处于方向和交付讨论阶段。</p></div><div class="event"><h4>新增语料</h4><p>项目有当天两场会的原始资料和完整版逐字稿。用于核对新方向和门店试做起点。</p></div></section></div>
+</div>
+<section id="avo-view-2" class="view panel" data-view-panel="2" hidden>
+<h3>本周推进</h3><dl><dt>探长账号</dt><dd>开完新方向第一次选题会。确定先拍门店实际问题和演示过程，短视频阶段先验证流量。</dd><dt>门店试点</dt><dd>定了首轮拜访分工，计划 12 月 2 日拜访成都的宠物店和医院。</dd><dt>AI 流程</dt><dd>已做出洗护团购的可替换输入表、两张演练图和配文，验证本机能换服务字段和照片重新出图。12 月 2 日更新了宠物抠图、价格牌和分区服务说明。</dd><dt>语料与 NAS</dt><dd>归档上午运营会和下午选题会两份原始 SRT。整理 20 份历史文案供复盘。本地新增早期公开作品记录、转写和门店实操短帖。三个共享分类同路径 105 个文件已与 NAS 逐份核对一致。</dd></dl>
+</section>
+</section>
+<script>
+const board = document.getElementById("avo-weekly-design");
+board.addEventListener("click", (event) => {
+  const button = event.target.closest("button");
+  if (!button) return;
+  const group = ["view", "track", "day"].find(name => Object.hasOwn(button.dataset, name));
+  if (!group) return;
+  const value = button.dataset[group];
+  board.querySelectorAll(`[data-${group}]`).forEach(item => {
+    item.setAttribute("aria-pressed", String(item === button));
+  });
+  board.querySelectorAll(`[data-${group}-panel]`).forEach(panel => {
+    panel.hidden = panel.getAttribute(`data-${group}-panel`) !== value;
+  });
+});
+</script>
+</body>
+</html>
