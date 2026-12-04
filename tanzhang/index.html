@@ -154,6 +154,7 @@ button:focus-visible { outline:3px solid #da5100; outline-offset:4px; }
 .slide { padding:97px 105px 104px; font-size:34px; line-height:1.53; }
 .deck-stage { transition:none !important; }
 .slide:focus { outline:none; }
+.slide { transition-property:none !important; }
 .slide, .slide.cover {
   background-color:var(--paper);
   background-image:linear-gradient(#16264a0a 1px,transparent 1px),linear-gradient(90deg,#16264a0a 1px,transparent 1px);
@@ -235,15 +236,6 @@ dt { font-weight:790; }
 .tech-phases h3 { font-size:53px; margin-bottom:19px; }
 .tech-phases p:last-child { font-size:32px; }
 .verify { padding:13px 22px; border-left:8px solid var(--orange); margin-top:42px; background:#fff9ee; }
-.launch { display:grid; grid-template-columns:1.07fr .93fr; gap:68px; align-items:center; }
-.launch h2 { font-size:85px; }
-.launch-main dl { margin-top:36px; border-block:3px solid var(--ink); }
-.launch-main dl > div { display:grid; grid-template-columns:135px 1fr; padding:18px 0; gap:12px; align-items:baseline; }
-.launch-main dl > div + div { border-top:1px solid var(--line); }
-.launch-main dt { color:var(--tangerine); }
-.launch-main dd { font-size:31px; }
-.launch .media { padding:15px; border:3px solid var(--ink); background:var(--ivory); box-shadow:15px 15px var(--orange); }
-.launch .media img { width:100%; }
 .deck-controls {
   bottom:9px; display:flex; align-items:center; padding:3px 5px; gap:3px;
   border:1px solid #d3d3d0; border-radius:8px; background:#fffdf7; color:var(--ink);
@@ -273,7 +265,7 @@ dialog::backdrop { background:#30291dbf; }
 .overview-grid img { width:100%; aspect-ratio:16/9; object-fit:contain; background:#e8e5dc; border:1px solid #dedbcf; }
 .overview-grid span { padding:1px 5px 4px; font-weight:720; font-size:clamp(13px,1.5vw,16px); }
 @media (max-width:610px) { dialog { width:94vw; } .overview-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-@media print { @page { size: 1920px 1080px; margin:0; } dialog { display:none !important; } .slide.cover,.slide.field,.slide.benchmark,.slide.launch { display:grid !important; } }
+@media print { @page { size: 1920px 1080px; margin:0; } dialog { display:none !important; } .slide.cover,.slide.field,.slide.benchmark,.slide.two-lanes { display:block !important; } }
 
 .agent .agent-demo {
   display:inline-flex; align-items:center; gap:15px; padding:10px 19px; border:2px solid var(--ink);
@@ -313,6 +305,91 @@ dialog::backdrop { background:#30291dbf; }
 #poster-viewer { width:auto; max-width:min(94vw,900px); }
 #poster-viewer img { display:block; max-width:100%; max-height:calc(88svh - 65px); margin:auto; object-fit:contain; }
 
+.slide.two-lanes { padding-top:107px; }
+.two-lanes .section-title { max-width:1640px; }
+.two-lanes .section-title p { max-width:1500px; }
+.parallel {
+  display:grid;
+  grid-template-columns:232px minmax(0,1fr) 274px;
+  grid-template-rows:212px 245px;
+  column-gap:25px;
+  row-gap:57px;
+  align-items:stretch;
+  margin-top:55px;
+}
+.lane-label {
+  display:grid;
+  align-content:center;
+  gap:10px;
+  padding:19px 24px;
+  color:var(--ivory);
+  border:3px solid var(--ink);
+}
+.lane-label h3 { font-size:39px; }
+.lane-label p { font-size:28px; font-weight:650; }
+.lane-content { background:var(--ink); grid-area:1/1; }
+.lane-field { background:#08665c; grid-area:2/1; }
+.content-formats,.field-steps { display:grid; gap:25px; margin:0; padding:0; list-style:none; }
+.content-formats { grid-area:1/2; grid-template-columns:repeat(2,minmax(0,1fr)); }
+.field-steps { grid-area:2/2; grid-template-columns:repeat(3,minmax(0,1fr)); }
+.content-formats article,.field-steps li {
+  padding:24px 25px;
+  border:3px solid var(--ink);
+  background:var(--ivory);
+}
+.content-formats h3,.field-steps h3 { font-size:39px; margin-bottom:12px; }
+.content-formats p,.field-steps p { font-size:31px; line-height:1.46; color:var(--soft); }
+.field-steps li { position:relative; border-color:#08665c; background:#f1f7f1; }
+.field-steps li + li::before {
+  position:absolute;
+  left:-27px;
+  top:calc(50% - 1.5px);
+  width:24px;
+  border-top:3px solid #08665c;
+  content:"";
+}
+.field-steps li + li::after {
+  position:absolute;
+  left:-11px;
+  top:calc(50% - 7px);
+  border-left:9px solid #08665c;
+  border-top:7px solid transparent;
+  border-bottom:7px solid transparent;
+  content:"";
+}
+.field-return { grid-area:1/3/3/4; position:relative; display:grid; align-items:center; padding-right:20px; }
+.return-track {
+  position:absolute;
+  top:105px;
+  right:0;
+  bottom:122px;
+  left:-25px;
+  border:4px solid #a64202;
+  border-left:0;
+  border-radius:0 20px 20px 0;
+}
+.return-track::before {
+  position:absolute;
+  left:0;
+  top:-11px;
+  border-right:16px solid #a64202;
+  border-top:9px solid transparent;
+  border-bottom:9px solid transparent;
+  content:"";
+}
+.return-copy {
+  position:relative;
+  z-index:1;
+  padding:17px 14px 17px 8px;
+  font-size:26px;
+  line-height:1.45;
+}
+.return-copy strong { display:block; font-size:31px; color:#a64202; margin-bottom:7px; }
+.return-copy p { color:var(--soft); }
+
+.content-formats { gap:0; border:3px solid var(--ink); background:var(--ivory); }
+.content-formats article { border:0; }
+.content-formats article + article { border-left:2px solid var(--line); }
 </style>
 </head>
 <body>
@@ -488,21 +565,31 @@ dialog::backdrop { background:#30291dbf; }
     <p class="poster-note">三张图为此前的商品视觉稿，课纲及权益以当前方案为准。</p>
   </section>
 
-  <section class="slide launch" data-title="前端内容" aria-labelledby="launch-title" tabindex="-1" aria-hidden="true" inert>
-    <div class="launch-main">
-      <header class="section-title">
-        <h2 id="launch-title">前端内容</h2>
-        <p>先备视频和 PPT。直播约半小时一轮，轮着展示原料、复刻效果和店主回去怎么做。</p>
-      </header>
-      <dl>
-        <div><dt>直播</dt><dd>从活体、服饰和医院场景里挑成品。29.99 元课附工作台，先验证有人愿意买来做。</dd></div>
-        <div><dt>短视频</dt><dd>一类拍探长去店里怎么问、怎么试。另一类用直播上方已经做好的效果演示。</dd></div>
-      </dl>
+  <section class="slide two-lanes" data-title="前端内容与线下案例" aria-labelledby="launch-title" tabindex="-1" aria-hidden="true" inert>
+    <header class="section-title">
+      <h2 id="launch-title">前端内容与线下案例</h2>
+      <p>直播和短视频照常做，线下继续进店做案例。做出的案例，再回到前端讲。</p>
+    </header>
+    <div class="parallel" role="group" aria-label="前端内容和线下案例并行，线下素材回到直播和短视频">
+      <div class="lane-label lane-content"><h3>前端内容</h3></div>
+      <div class="content-formats">
+        <article><h3>直播</h3><p>提前备好视频和 PPT，约半小时一轮，演示工作台能做出什么。</p></article>
+        <article><h3>短视频</h3><p>拍探长进店怎么问、怎么试，也用直播上方的效果演示剪成片。</p></article>
+      </div>
+      <div class="lane-label lane-field"><h3>线下案例</h3><p>继续拜访门店</p></div>
+      <ol class="field-steps">
+        <li><h3>现场演示</h3><p>拿店里现有的素材，当场做一个样例给老板看。</p></li>
+        <li><h3>听店主需求</h3><p>问店主哪一步卡住，现在怎么做，最想改哪里。</p></li>
+        <li><h3>做定制小工具</h3><p>挑一个具体问题给这家店试做，留下一份前后对照。</p></li>
+      </ol>
+      <div class="field-return">
+        <div class="return-track" aria-hidden="true"></div>
+        <div class="return-copy">
+          <strong>案例回到前端</strong>
+          <p>现场片段、店主原话和工具的前后效果，都能讲进直播、剪成短视频。</p>
+        </div>
+      </div>
     </div>
-    <figure class="media">
-      <img src="./assets/af9f2d717707ab.jpg" alt="行业参考视频里一只猫躲避去医院的画面">
-      <figcaption>宠物医院 AIGC 参考 ·《你家的猫孩子害怕去医院吗》</figcaption>
-    </figure>
   </section>
 </main></div>
 <nav class="deck-controls" aria-label="演示翻页">
@@ -525,7 +612,7 @@ dialog::backdrop { background:#30291dbf; }
 <button type="button"><img loading="lazy" src="./assets/f0e683decca53a.jpg" alt=""><span>模型怎么投入</span></button>
 <button type="button"><img loading="lazy" src="./assets/fda204d1986e15.jpg" alt=""><span>为什么要设计这门课</span></button>
 <button type="button"><img loading="lazy" src="./assets/21b8d9961b387f.jpg" alt=""><span>产品分档与升档</span></button>
-<button type="button"><img loading="lazy" src="./assets/d7e0637bb5656a.jpg" alt=""><span>前端内容</span></button>
+<button type="button"><img loading="lazy" src="./assets/5dbe0fe01320f8.jpg" alt=""><span>前端内容与线下案例</span></button>
 </div>
 </dialog>
 <dialog id="poster-viewer" aria-labelledby="poster-title">
