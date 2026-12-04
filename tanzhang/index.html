@@ -390,6 +390,42 @@ dialog::backdrop { background:#30291dbf; }
 .content-formats { gap:0; border:3px solid var(--ink); background:var(--ivory); }
 .content-formats article { border:0; }
 .content-formats article + article { border-left:2px solid var(--line); }
+.income-map { margin:49px auto 0; max-width:1520px; }
+.income-origin {
+  position:relative; display:flex; flex-direction:column; align-items:center; width:max-content; margin:0 auto;
+  padding:17px 40px; border:4px solid var(--ink); background:var(--ink); color:var(--ivory);
+  box-shadow:9px 9px var(--orange); line-height:1.24;
+}
+.income-origin strong { font-size:53px; }
+.income-origin span { margin-top:8px; font-size:32px; }
+.income-origin::after { position:absolute; top:100%; left:50%; width:3px; height:39px; background:var(--ink); content:""; }
+.income-branches { position:relative; display:grid; grid-template-columns:1fr 1fr; gap:80px; padding-top:76px; }
+.income-branches::before {
+  position:absolute; top:39px; left:calc((100% - 80px)/4); right:calc((100% - 80px)/4);
+  height:37px; border:3px solid var(--ink); border-bottom:0; content:"";
+}
+.income-path { position:relative; padding:27px 31px 31px; border:3px solid var(--ink); background:var(--ivory); }
+.income-path::before {
+  position:absolute; top:-15px; left:calc(50% - 9px); border-top:14px solid var(--ink);
+  border-left:8px solid transparent; border-right:8px solid transparent; content:"";
+}
+.income-path .income-trigger { font-size:26px; font-weight:780; margin-bottom:10px; color:var(--teal); }
+.income-path h3 { font-size:46px; margin-bottom:16px; }
+.income-path p:last-child { font-size:32px; color:var(--soft); }
+.income-path.use-path { border-top:8px solid #159d90; }
+.income-path.class-path { border-top:8px solid var(--orange); }
+.income-path.class-path .income-trigger { color:var(--tangerine); }
+.current-course .course-flow { margin:44px 0 30px; }
+.current-course .course-flow h3 { font-size:39px; }
+.current-course .course-flow li { padding:24px 26px; }
+.current-course .course-flow p { font-size:31px; }
+.course-outcomes { display:grid; grid-template-columns:1fr 1fr; gap:30px; }
+.course-outcomes div { padding:14px 19px; border-left:7px solid #159d90; background:#eef6ee; }
+.course-outcomes div + div { border-left-color:var(--orange); background:#fff1e1; }
+.course-outcomes strong { font-size:30px; }
+.course-outcomes p { font-size:28px; color:var(--soft); margin-top:4px; }
+.deck-controls output { min-width:51px; }
+
 </style>
 </head>
 <body>
@@ -492,15 +528,39 @@ dialog::backdrop { background:#30291dbf; }
     <a class="agent-demo" href="https://sso.superdir.cn/sso/login?purpose=2&amp;code=1191830033" target="_blank" rel="noopener noreferrer">打开老吴的 Agent <span aria-hidden="true">↗</span></a>
   </section>
 
-  <section class="slide revenue" data-title="Token 与课程" aria-labelledby="revenue-title" tabindex="-1" aria-hidden="true" inert>
+  <section class="slide income" data-title="两条收入路径" aria-labelledby="income-title" tabindex="-1" aria-hidden="true" inert>
     <header class="section-title">
-      <h2 id="revenue-title">商家反复用，才有持续收入</h2>
+      <h2 id="income-title">Agent 和课程的两条收入路径</h2>
+    </header>
+    <div class="income-map" role="group" aria-label="29.99 元上手课同时带向 Agent 的 Token 收入和后续的进阶课程收入">
+      <div class="income-origin">
+        <strong>29.99 元首单</strong>
+        <span>3 小时 Agent 上手课＋工作台</span>
+      </div>
+      <div class="income-branches">
+        <section class="income-path use-path" aria-labelledby="use-income">
+          <p class="income-trigger">会用，多用</p>
+          <h3 id="use-income">Agent 收入 · 卖 Token</h3>
+          <p>课上先带商家做成一条。下次上新、做活动或换素材，他能自己回来生成，用完额度再充值。</p>
+        </section>
+        <section class="income-path class-path" aria-labelledby="class-income">
+          <p class="income-trigger">学会后有进阶需求</p>
+          <h3 id="class-income">课程收入 · 首单与升单</h3>
+          <p>29.99 元是付费入口。已经会做基础内容、还想系统学更多场景的商家，再接进阶线上课或线下实操。</p>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide revenue" data-title="Agent 的 Token 收入" aria-labelledby="revenue-title" tabindex="-1" aria-hidden="true" inert>
+    <header class="section-title">
+      <h2 id="revenue-title">Agent 按生成用量卖 Token</h2>
     </header>
     <div class="revenue-grid">
       <div><div class="token">Token</div><p>按生成用量收费</p></div>
       <dl>
         <div><dt>什么会让店主回来用</dt><dd>上新一批猫狗、换一款衣服、下一个医院故事。有新的内容要做，就有理由再打开 Agent。</dd></div>
-        <div><dt>课程负责什么</dt><dd>教他挑参考、换成自己的素材、做出第一条。下次要更新内容时，他能自己回来再做一条。</dd></div>
+        <div><dt>用量怎么收费</dt><dd>做图文或视频时扣额度。额度用完，由商家按自己的使用量再充值。</dd></div>
         <div><dt>首轮算什么账</dt><dd>店主愿不愿续充。每条实际能用的图文或视频，扣掉模型调用和重试，能剩多少钱。</dd></div>
       </dl>
     </div>
@@ -518,17 +578,20 @@ dialog::backdrop { background:#30291dbf; }
     <p class="verify">先看商家能不能做成、会不会带着下一条任务回来，再决定下一笔技术投入。</p>
   </section>
 
-  <section class="slide course" data-title="为什么要设计这门课" aria-labelledby="course-title" tabindex="-1" aria-hidden="true" inert>
+  <section class="slide course current-course" data-title="29.99 元 Agent 上手课" aria-labelledby="course-title" tabindex="-1" aria-hidden="true" inert>
     <header class="section-title">
-      <h2 id="course-title">为什么要设计这门课</h2>
-      <p>让老板或店员用自己店里的素材做成第一条。下次上新、做活动、换选题，还能自己回来用 Agent。</p>
+      <h2 id="course-title">29.99 元 Agent 上手课</h2>
+      <p>3 小时带老板或店员用自家素材做出第一条图文或视频。再换一份素材，让他自己做一遍。</p>
     </header>
     <ol class="course-flow">
-      <li><h3>先选一件店里真要做的事</h3><p>确定做给谁看、要讲什么。从自家的服务、商品或病例里挑好素材。</p></li>
-      <li><h3>跟着做出第一条内容</h3><p>找参考，拆开头和结构，再把自家素材放进工作台，做成图文或视频。</p></li>
-      <li><h3>换一批素材，再自己做一条</h3><p>先教会店主核对成品。下一次做内容时，店主能自己选题、操作和修改。</p></li>
+      <li><h3>选一条参考</h3><p>挑店里现在要做的一件事，找一条同类内容。看图文的开头和结构，或拆视频的镜头顺序。</p></li>
+      <li><h3>用自家素材做出第一条</h3><p>把真实的门店、商品或案例资料放进 Agent，做一条图文或视频，核对后改到能用。</p></li>
+      <li><h3>换素材，独立做下一条</h3><p>按同样的做法换一款商品或一个新选题，确认店主自己能从头做到尾。</p></li>
     </ol>
-    <p class="course-result"><strong>课先解决第一次怎么用。</strong> 店里有新的内容要做，店主能独立再做一次，工作台才有持续使用和充值的机会。</p>
+    <div class="course-outcomes">
+      <div><strong>接 Agent 复购</strong><p>下次有活自己打开工作台，生成用完再充 Token。</p></div>
+      <div><strong>接进阶升单</strong><p>想多学场景、把流程交给团队，再选后续进阶品。</p></div>
+    </div>
   </section>
 
   <section class="slide ladder" data-title="产品分档与升档" aria-labelledby="ladder-title" tabindex="-1" aria-hidden="true" inert>
@@ -547,7 +610,7 @@ dialog::backdrop { background:#30291dbf; }
         <p class="tier-label">低价 · 小转</p>
         <h3>¥29.99 课＋工作台</h3>
         <button class="poster-btn" type="button" data-poster aria-label="放大 29.99 元实战课海报"><img src="./assets/62e84a040805cd.jpg" alt="探长宠业 AI 实战课旧视觉稿"></button>
-        <p>以工作台为主，按课用自己的素材做成一条。具体课纲待定。</p>
+        <p>以工作台为主，附 3 小时上手课，用自己的素材做成一条。</p>
       </article>
       <article>
         <p class="tier-label">中档 · 候选</p>
@@ -608,10 +671,11 @@ dialog::backdrop { background:#30291dbf; }
 <button type="button"><img loading="lazy" src="./assets/50eb9aae321b77.jpg" alt=""><span>实访结论1.0</span></button>
 <button type="button"><img loading="lazy" src="./assets/4fe99e0f2cc417.jpg" alt=""><span>对标：电商老吴</span></button>
 <button type="button"><img loading="lazy" src="./assets/335eba05b21a5c.jpg" alt=""><span>复刻 Agent 做什么</span></button>
-<button type="button"><img loading="lazy" src="./assets/4cac29b976ac2a.jpg" alt=""><span>Token 与课程</span></button>
+<button type="button"><img loading="lazy" src="./assets/b9c5a4d7d8fd3e.jpg" alt=""><span>两条收入路径</span></button>
+<button type="button"><img loading="lazy" src="./assets/5e93cf1b9c695a.jpg" alt=""><span>Agent 的 Token 收入</span></button>
 <button type="button"><img loading="lazy" src="./assets/f0e683decca53a.jpg" alt=""><span>模型怎么投入</span></button>
-<button type="button"><img loading="lazy" src="./assets/fda204d1986e15.jpg" alt=""><span>为什么要设计这门课</span></button>
-<button type="button"><img loading="lazy" src="./assets/21b8d9961b387f.jpg" alt=""><span>产品分档与升档</span></button>
+<button type="button"><img loading="lazy" src="./assets/7123572ef497cf.jpg" alt=""><span>29.99 元 Agent 上手课</span></button>
+<button type="button"><img loading="lazy" src="./assets/66bf12518e1f4b.jpg" alt=""><span>产品分档与升档</span></button>
 <button type="button"><img loading="lazy" src="./assets/5dbe0fe01320f8.jpg" alt=""><span>前端内容与线下案例</span></button>
 </div>
 </dialog>
